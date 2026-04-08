@@ -1,0 +1,85 @@
+services:
+  db:
+    image: postgis/postgis:16-3.5-alpine
+    container_name: gz_tourism_db
+    environment:
+      POSTGRES_DB: tourism
+      POSTGRES_USER: tourism
+      POSTGRES_PASSWORD: tourism
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tourism -d tourism"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: gz_tourism_backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://tourism:tourism@db:5432/tourism
+      BACKEND_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      GEOSERVER_WMS_URL: http://localhost:8080/geoserver/gz_tourism/wms
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: gz_tourism_frontend
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000/api
+      VITE_GEOSERVER_WMS_URL: http://localhost:8080/geoserver/gz_tourism/wms
+      VITE_GEOSERVER_SCENIC_LAYER: gz_tourism:scenic_spot
+      VITE_GEOSERVER_ROUTE_LAYER: gz_tourism:route_edge
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+  geoserver:
+    image: geosolutionsit/geoserver:latest
+    container_name: gz_tourism_geoserver
+    environment:
+      ADMIN_PASSWORD: geoserver
+      GEOSERVER_DATA_DIR: /var/geoserver/datadir
+      CORS_ENABLED: "true"
+      CORS_ALLOWED_ORIGINS: "*"
+      INITIAL_MEMORY: 512M
+      MAXIMUM_MEMORY: 1024M
+    ports:
+      - "8080:8080"
+    volumes:
+      - geoserver_data:/var/geoserver/datadir
+
+  geoserver-init:
+    image: curlimages/curl:latest
+    container_name: gz_tourism_geoserver_init
+    depends_on:
+      - geoserver
+      - backend
+    volumes:
+      - ./scripts/init-geoserver.sh:/scripts/init-geoserver.sh:ro
+    entrypoint: ["/bin/sh", "/scripts/init-geoserver.sh"]
+    environment:
+      GS_BASE: http://geoserver:8080/geoserver
+      BACKEND_HEALTH: http://backend:8000/api/health
+      GEOSERVER_USER: admin
+      GEOSERVER_PASSWORD: geoserver
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: tourism
+      PGUSER: tourism
+      PGPASSWORD: tourism
+
+volumes:
+  postgres_data:
+  geoserver_data:

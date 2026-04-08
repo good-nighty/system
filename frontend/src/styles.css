@@ -1,0 +1,188 @@
+:root {
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  color: #2c3e50;
+  background: #f4f6fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4f6fb;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  background: linear-gradient(90deg, #0d4c92, #0a7cc5);
+  color: #fff;
+  height: auto;
+}
+
+.app-header h1 {
+  margin: 0 0 6px;
+  font-size: 26px;
+}
+
+.app-header p {
+  margin: 0;
+  opacity: 0.92;
+}
+
+.app-main {
+  padding: 18px 24px 28px;
+}
+
+.top-menu {
+  margin-bottom: 16px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: none;
+}
+
+.page-wrapper {
+  min-height: calc(100vh - 180px);
+}
+
+.panel-title {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.side-card,
+.content-card,
+.map-card {
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.scenic-list,
+.search-result {
+  margin-top: 12px;
+  max-height: 620px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scenic-item {
+  border: 1px solid #e6ebf2;
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #fff;
+}
+
+.scenic-item:hover {
+  border-color: #409eff;
+  transform: translateY(-1px);
+}
+
+.scenic-item.active {
+  border-color: #409eff;
+  background: #ecf5ff;
+}
+
+.scenic-item-main {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.carousel-frame {
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f7f9fc;
+}
+
+.carousel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.intro-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.intro-header h2 {
+  margin: 0 0 8px;
+}
+
+.muted {
+  margin: 0;
+  color: #7f8c8d;
+}
+
+.scenic-summary {
+  margin-top: 18px;
+}
+
+.intro-text,
+.dialog-intro {
+  line-height: 1.8;
+  color: #34495e;
+}
+
+.dialog-alert {
+  margin-top: 12px;
+}
+
+.map-panel {
+  width: 100%;
+  height: 100%;
+}
+
+.leaflet-map {
+  height: 620px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.route-summary {
+  margin-top: 18px;
+}
+
+.path-label {
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.tip-alert {
+  margin-top: 18px;
+}
+
+.search-row {
+  display: flex;
+  gap: 12px;
+}
+
+.result-count {
+  font-size: 13px;
+  color: #7f8c8d;
+  margin-bottom: 4px;
+}
+
+.location-desc {
+  margin-bottom: 16px;
+}
